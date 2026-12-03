@@ -3,58 +3,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turnen">
-<title>Turnen Anwesenheit</title>
+<title>Gerätturnen Anwesenheit</title>
 <style>
-:root{--bg:#faf7ff;--card:#fff;--line:#ece6f7;--fg:#241b3a;--mut:#7b7391;--acc:#7c3aed;--acc2:#ec4899;--ok:#16a34a;--no:#e11d48;--late:#d97706;--sh:0 2px 10px rgba(80,40,140,.08)}
-@media (prefers-color-scheme:dark){:root{--bg:#14101f;--card:#1e1830;--line:#2e2646;--fg:#f3effc;--mut:#a79fbd;--acc:#8b5cf6;--ok:#22c55e;--sh:none;color-scheme:dark}}
+:root{--bg:#f3f5f9;--card:#fff;--line:#e2e7f0;--fg:#0f172a;--mut:#64748b;--acc:#4338ca;--hd:#1e293b;--ok:#15803d;--ab:#2563eb;--un:#dc2626;--late:#d97706}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141b2e;--line:#243049;--fg:#e8edf7;--mut:#94a3b8;--acc:#818cf8;--hd:#0f1730;--ok:#4ade80;color-scheme:dark}}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-header{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 14px;border-radius:0 0 22px 22px;box-shadow:var(--sh)}
-.hd{font-size:19px;font-weight:800;max-width:560px;margin:0 auto}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+header{background:var(--hd);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
+.hd{max-width:560px;margin:0 auto}.hd .t{font-size:19px;font-weight:700;letter-spacing:.2px}.hd .s{font-size:13px;opacity:.7;margin-top:1px}
 main{max-width:560px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:var(--sh)}
-.big{font-size:18px;font-weight:700}.c{text-align:center;flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.big{font-size:17px;font-weight:700}.c{text-align:center;flex:1}
 .mut{color:var(--mut);font-size:14px}
-.lbl{font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 4px}
-input[type=text],input[type=password],input[type=date],select{font:inherit;width:100%;padding:10px 12px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.lbl{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:14px 2px 6px}
+input[type=text],input[type=password],input[type=date],select{font:inherit;width:100%;padding:10px 12px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;font:inherit;font-weight:600}
 .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.chip.sm{padding:6px 11px;font-size:14px}.chip.rm{color:var(--no)}
-.btn{border:0;border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:inherit;font-weight:700}
+.chip.sm{padding:6px 11px;font-size:14px}.chip.rm{color:var(--un)}
+.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--acc);color:#fff;font:inherit;font-weight:600}
 .btn.g{background:var(--card);color:var(--fg);border:1px solid var(--line)}.wide{width:100%;margin-top:12px}
-.gh{display:flex;align-items:center;gap:8px;margin:14px 2px 4px}
-.row{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin:5px 0}
-.nm{flex:1;min-width:0;font-weight:600}.note{font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}
-.ib{border:0;background:transparent;font-size:19px;padding:6px}
+.gh{display:flex;align-items:center;gap:8px;margin:16px 2px 6px}
+.row{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;margin:5px 0}
+.nm{flex:1;min-width:0;font-weight:600}.note{font-weight:400;font-size:13px;color:var(--mut);margin-top:1px}
+.ib{border:0;background:transparent;color:var(--mut);padding:6px;line-height:0}.ib.has{color:var(--acc)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ni{margin:-2px 0 8px}
-.st{border-radius:12px;padding:9px 8px;min-width:104px;font:inherit;font-weight:700;border:2px solid transparent}
+.st{border-radius:10px;padding:9px 8px;min-width:112px;font:inherit;font-size:15px;font-weight:600;border:2px solid transparent}
 .st.P{background:transparent;color:var(--ok);border-color:var(--ok)}
-.st.A{background:var(--no);color:#fff}.st.L{background:var(--late);color:#fff}
-.st.Y{background:var(--ok);color:#fff}.st.N{background:var(--no);color:#fff}.st.O{background:var(--line);color:var(--mut)}
-.kc{display:inline-block;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:800;color:#fff}
-.kc.K1{background:#f59e0b}.kc.K2{background:#10b981}.kc.K3{background:#3b82f6}.kc.K4{background:#ec4899}.kc.K5{background:#8b5cf6}
-.sum{font-size:14px;font-weight:600;color:var(--mut);margin:10px 2px}
+.st.A{background:var(--ab);color:#fff}.st.U{background:var(--un);color:#fff}.st.L{background:var(--late);color:#fff}
+.st.E{background:#7c3aed;color:#fff}.st.Y{background:var(--ok);color:#fff}.st.N{background:var(--un);color:#fff}.st.O{background:var(--line);color:var(--mut)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:-2px 0 8px}
+.pick .st{min-width:0;opacity:.55}.st.dim{opacity:.6}.pick .st.cur{opacity:1;box-shadow:0 0 0 2px var(--fg) inset}
+.kc{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;color:#fff}
+.kc.K1{background:#d97706}.kc.K2{background:#059669}.kc.K3{background:#2563eb}.kc.K4{background:#db2777}.kc.K5{background:#7c3aed}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 4px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.tile b{display:block;font-size:22px;line-height:1.1}.tile span{font-size:10px;color:var(--mut);font-weight:600}
+.ok{color:var(--ok)}.ab{color:var(--ab)}.un{color:var(--un)}.late{color:var(--late)}
 .between{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .nav2{display:flex;align-items:center;gap:8px}
-.tools{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.tools{display:flex;gap:6px;align-items:center;margin-bottom:6px}
 .tools input{margin:0;flex:1;width:auto}
-.tap{cursor:pointer}.pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
-.line{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.tag{font-size:12px;font-weight:800;color:#fff;border-radius:8px;padding:2px 8px}.tag.A{background:var(--no)}.tag.L{background:var(--late)}
-.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
-.pct{font-weight:800;font-size:19px}
-.off{background:var(--line);border-radius:14px;padding:14px;text-align:center;color:var(--mut);font-weight:600}
-.err{color:var(--no)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{flex:1;border:0;background:transparent;color:var(--mut);font:inherit;font-size:11px;font-weight:600;padding:6px 0;border-radius:12px}
-nav button span{display:block;font-size:21px}
+.tap{cursor:pointer}.pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.line{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 8px}.tag.A{background:var(--ab)}.tag.U{background:var(--un)}.tag.L{background:var(--late)}.tag.E{background:#7c3aed}
+.bar{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc)}
+.pct{font-weight:700;font-size:19px}
+.off{background:var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);font-weight:600}
+.el{border-top:1px solid var(--line);padding:10px 0}.el:first-of-type{border-top:0}.el .cd{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}.el .tt{font-weight:600;margin:2px 0}.pw{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:6px;color:#fff}.pw.P{background:var(--acc)}.pw.W{background:var(--mut)}.ex2{font-size:14px;color:var(--mut)}
+.seg{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:8px}
+.grid2 label{font-size:12px;font-weight:700;color:var(--mut)}.grid2 input{margin-top:4px;font-weight:400}
+.err{color:var(--un)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);font:inherit;font-size:10px;font-weight:600;padding:4px 0;border-radius:10px}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 2px}
 nav button.on{color:var(--acc)}
 </style></head><body>
-<header><div class="hd">🤸 Turnen Anwesenheit</div></header>
+<header><div class="hd"><div class="t">Gerätturnen</div><div class="s">Anwesenheit und Übungen</div></div></header>
 <main id="app"><p class="mut">Lädt…</p></main>
 <nav id="nav" style="display:none">
-<button data-t="day"><span>📋</span>Training</button><button data-t="week"><span>🗓️</span>Woche</button><button data-t="comp"><span>🏆</span>Wettkampf</button><button data-t="stats"><span>📊</span>Statistik</button><button data-t="kids"><span>👧</span>Kinder</button>
+<button data-t="day"><svg viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 011 1v1H8V5a1 1 0 011-1z"/><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 14l2 2 4-4"/></svg>Training</button>
+<button data-t="week"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</button>
+<button data-t="comp"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5v2a3 3 0 003 3M16 6h3v2a3 3 0 01-3 3M12 13v4M9 21h6M10 17h4"/></svg>Wettkampf</button>
+<button data-t="ex"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Übungen</button>
+<button data-t="stats"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Statistik</button>
+<button data-t="kids"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 1.5 5 4"/></svg>Kinder</button>
 </nav>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -74,56 +89,19 @@ const fbapp = initializeApp(firebaseConfig);
 const auth = getAuth(fbapp);
 const db = getFirestore(fbapp);
 
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pad = n => String(n).padStart(2,'0');
-const fmt = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const pd = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
-const DAYS=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-const label = s => { const d=pd(s); return DAYS[d.getDay()]+', '+d.getDate()+'. '+MON[d.getMonth()]; };
-const short = s => { const d=pd(s); return d.getDate()+'.'+(d.getMonth()+1)+'.'; };
-const TK={3:'mi',4:'do'};
-const tkey = s => TK[pd(s).getDay()]||null;
-const assigned = (k,t) => !t || (k.d||['mi','do']).includes(t);
-const addDays = (s,n) => { const d=pd(s); d.setDate(d.getDate()+n); return fmt(d); };
-const mondayOf = s => { const d=pd(s); d.setDate(d.getDate()-((d.getDay()+6)%7)); return fmt(d); };
-const KS=['K1','K2','K3','K4','K5'];
-const kc = k => k ? '<span class="kc '+k+'">'+k+'</span>' : '';
-const byName = (a,b) => a.name.localeCompare(b.name,'de');
-function groups(list){const out=[];[...KS,''].forEach(g=>{const m=list.filter(k=>(k.k||'')===g).sort(byName);if(m.length)out.push([g,m])});return out}
-const gh = (g,n) => '<div class="gh">'+(g?kc(g):'<span class="mut">Ohne Kategorie</span>')+'<span class="mut">'+n+'</span></div>';
-const clone = o => JSON.parse(JSON.stringify(o));
-const NAMES={P:'✓ Kommt',A:'Fehlt',L:'Zu spät',Y:'Dabei',N:'Nicht dabei',O:'Offen'};
-const cdate = c => c.date ? label(c.date)+' '+pd(c.date).getFullYear() : 'Datum noch offen';
-
-let user=null,authKnown=false,kids=[],days={},comps={},date=fmt(new Date()),tab='day',yr='all',kf='all',week=mondayOf(fmt(new Date())),pendingDel=null,openNote=null,loginErr='',unsubs=[],loaded={r:false,d:false,c:false},addK='K1',addD={mi:true,do:true},addName='',showAdd=false,showCF=false,compOpen=null,draft={name:'',date:'',place:'',note:''};
-
-const fail=()=>alert('Speichern hat nicht geklappt. Prüfe die Internetverbindung.');
-const saveDay=(d,obj)=>setDoc(doc(db,'days',d),obj).catch(fail);
-const saveKids=()=>setDoc(doc(db,'app','roster'),{kids}).catch(fail);
-const saveComp=id=>setDoc(doc(db,'comps',id),comps[id]).catch(fail);
-function upd(fn){const cur=clone(days[date]||{s:{},n:{}});cur.s=cur.s||{};cur.n=cur.n||{};fn(cur);days[date]=cur;render(true);saveDay(date,cur)}
-function updKid(id,patch){kids=kids.map(k=>k.id===id?Object.assign({},k,patch):k);render(true);saveKids()}
-function updComp(id,fn){const c=clone(comps[id]);c.p=c.p||{};fn(c);comps[id]=c;render(true);saveComp(id)}
-
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;pendingDel=null;render(true)});
-
-function startListening(){
-  loaded={r:false,d:false,c:false};
-  const er=e=>{loginErr='Kein Zugriff: '+e.code;render(true)};
-  unsubs.push(onSnapshot(doc(db,'app','roster'),s=>{kids=(s.exists()&&s.data().kids)||[];loaded.r=true;render()},er));
-  unsubs.push(onSnapshot(collection(db,'days'),q=>{const m={};q.forEach(x=>{m[x.id]=x.data()});days=m;loaded.d=true;render()},er));
-  unsubs.push(onSnapshot(collection(db,'comps'),q=>{const m={};q.forEach(x=>{m[x.id]=x.data()});comps=m;loaded.c=true;render()},er));
+const $ = s  if(!user){renderLogin(a);return}
+  if(loginErr){a.innerHTML='<p class="err">'+esc(loginErr)+'</p>';return}
+  if(!loaded.r||!loaded.d||!loaded.c||!loaded.x){a.innerHTML='<p class="mut">Lädt…</p>';return}
+  ({day:renderDay,week:renderWeek,comp:renderComps,ex:renderEx,stats:renderStats,kids:renderKids})[tab](a);
 }
-function stopListening(){unsubs.forEach(u=>u());unsubs=[]}
-onAuthStateChanged(auth,u=>{user=u;authKnown=true;stopListening();if(u)startListening();render(true)});
+function renderLogin(a){
+  a.innerHTML='<div class="card"><div class="big">Anmeldung</div><p class="mut">Bitte gib das Team-Passwort ein.</p><input id="pw" type="password" placeholder="Passwort"><button class="btn wide" id="go">Anmelden</button><p class="err" id="le">'+esc(loginErr)+'</p></div>';
+  const go=async()=>{const p=$('#pw').value;if(!p)return;
+    try{await signInWithEmailAndPassword(auth,TEAM_EMAIL,p);loginErr=''}
+    catch(e){loginErr='Falsches Passwort.';$('#le').textContent=loginErr}};
+  $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};
+}
 
-function render(force){
-  const a=$('#app');
-  $('#nav').style.display=user?'flex':'none';
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
-  const ae=document.activeElement;
 function jump(dir){let d=date;for(let i=0;i<14;i++){d=addDays(d,dir);if(tkey(d))return d}return date}
 function renderDay(a){
   const tk=tkey(date);
@@ -134,24 +112,30 @@ function renderDay(a){
   if(!kids.length){a.innerHTML=h+'<p>Füge zuerst Kinder hinzu: Tippe unten auf <b>Kinder</b>.</p>';bindDay(a);return}
   if(d.off){a.innerHTML=h+'<div class="off">Dieses Training fällt aus und zählt nicht in der Statistik.</div>';bindDay(a);return}
   if(!list.length)h+='<p class="mut">Für diesen Tag ist kein Kind eingeteilt.</p>';
-  const na=list.filter(k=>S[k.id]==='A').length,nl=list.filter(k=>S[k.id]==='L').length;
-  h+='<div class="sum">✅ '+(list.length-na)+' kommen · ❌ '+na+' fehlen · ⏰ '+nl+' zu spät</div>';
+  const cnt=v=>list.filter(k=>S[k.id]===v).length,A=cnt('A'),U=cnt('U'),L=cnt('L'),E=cnt('E');
+  h+='<div class="seg" style="margin:6px 0 0"><button class="chip '+(ph==='vor'?'on':'')+'" data-ph="vor">Vor dem Training</button><button class="chip '+(ph==='nach'?'on':'')+'" data-ph="nach">Nach dem Training</button></div>';
+  h+='<p class="mut" style="margin:6px 2px 0">'+(ph==='vor'?'Abmeldungen eintragen: Wer hat sich abgemeldet?':'Anwesenheit prüfen: Unabgemeldet, zu spät oder früher gegangen eintragen.')+'</p>';
+  h+='<div class="tiles">'+tile(list.length-A-U,'Kommen','ok')+tile(A,'Abgemeldet','ab')+tile(U,'Unabgem.','un')+tile(L,'Zu spät','late')+tile(E,'Früher weg','late')+'</div>';
   groups(list).forEach(([g,m])=>{
     h+=gh(g,m.length);
-    m.forEach(k=>{const s=S[k.id]||'P',n=N[k.id]||'';
-      h+='<div class="row"><div class="nm"><div>'+esc(k.name)+'</div>'+(n?'<div class="note">📝 '+esc(n)+'</div>':'')+'</div><button class="ib" data-n="'+esc(k.id)+'">'+(n?'📝':'✏️')+'</button><button class="st '+s+'" data-k="'+esc(k.id)+'">'+NAMES[s]+'</button></div>';
-      if(openNote===k.id)h+='<input id="ni" class="ni" data-id="'+esc(k.id)+'" type="text" maxlength="200" placeholder="Notiz, z. B. krank oder Verletzung" value="'+esc(n)+'">';
+    m.forEach(k=>{const s=S[k.id]||'P',n=N[k.id]||'',id=esc(k.id);
+      h+='<div class="row"><div class="nm"><div>'+esc(k.name)+'</div>'+(n?'<div class="note">'+esc(n)+'</div>':'')+'</div><button class="ib'+(n?' has':'')+'" data-n="'+id+'">'+PEN+'</button><button class="st '+s+((ph==='nach'&&s==='A')?' dim':'')+'" data-p="'+id+'">'+NAMES[s]+'</button></div>';
+      if(openPick===k.id)h+='<div class="pick">'+(ph==='vor'?['P','A']:['P','U','L','E']).map(v=>'<button class="st '+v+(s===v?' cur':'')+'" data-k="'+id+'" data-v="'+v+'">'+NAMES[v]+'</button>').join('')+'</div>';
+      if(openNote===k.id)h+='<input id="ni" class="ni" data-id="'+id+'" type="text" maxlength="200" placeholder="Notiz, z. B. krank oder Verletzung" value="'+esc(n)+'">';
     });
   });
   a.innerHTML=h;bindDay(a);
 }
 function bindDay(a){
-  $('#pv').onclick=()=>{date=jump(-1);openNote=null;render(true)};
-  $('#nx').onclick=()=>{date=jump(1);openNote=null;render(true)};
-  $('#td').onclick=()=>{date=fmt(new Date());openNote=null;render(true)};
-  $('#dt').onchange=e=>{if(e.target.value){date=e.target.value;openNote=null;render(true)}};
+  const go=d=>{date=d;openNote=null;openPick=null;render(true)};
+  $('#pv').onclick=()=>go(jump(-1));
+  $('#nx').onclick=()=>go(jump(1));
+  $('#td').onclick=()=>go(fmt(new Date()));
+  $('#dt').onchange=e=>{if(e.target.value)go(e.target.value)};
   $('#off').onclick=()=>upd(c=>{c.off=!c.off});
-  a.querySelectorAll('.st').forEach(b=>b.onclick=()=>upd(c=>{const id=b.dataset.k,s=c.s[id]||'P',nx=s==='P'?'A':s==='A'?'L':'P';if(nx==='P')delete c.s[id];else c.s[id]=nx}));
+  a.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{ph=b.dataset.ph;openPick=null;render(true)});
+  a.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{openPick=openPick===b.dataset.p?null:b.dataset.p;render(true)});
+  a.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{openPick=null;upd(c=>{const id=b.dataset.k,v=b.dataset.v;if(v==='P')delete c.s[id];else c.s[id]=v})});
   a.querySelectorAll('.ib').forEach(b=>b.onclick=()=>{openNote=openNote===b.dataset.n?null:b.dataset.n;render(true);const ni=$('#ni');if(ni)ni.focus()});
   const ni=$('#ni');if(ni){ni.onchange=()=>upd(c=>{const v=ni.value.trim();if(v)c.n[ni.dataset.id]=v;else delete c.n[ni.dataset.id]});ni.onkeydown=e=>{if(e.key==='Enter')ni.blur()}}
 }
@@ -162,21 +146,22 @@ function renderWeek(a){
   ds2.forEach(ds=>{
     const tk=tkey(ds),d=days[ds],S=(d&&d.s)||{},N=(d&&d.n)||{};
     const list=kids.filter(k=>assigned(k,tk));
-    const ab=list.filter(k=>S[k.id]==='A').sort(byName),la=list.filter(k=>S[k.id]==='L').sort(byName);
-    h+='<div class="card tap" data-ds="'+ds+'"><div class="between"><div class="big">'+esc(label(ds))+'</div>'+(d&&d.off?'<span class="pill">fällt aus</span>':'<span class="pill">'+(list.length-ab.length)+' von '+list.length+' kommen</span>')+'</div>';
+    const out=list.filter(k=>S[k.id]==='A'||S[k.id]==='U').length;
+    const ev=list.filter(k=>S[k.id]).sort(byName);
+    h+='<div class="card tap" data-ds="'+ds+'"><div class="between"><div class="big">'+esc(label(ds))+'</div>'+(d&&d.off?'<span class="pill">fällt aus</span>':'<span class="pill">'+(list.length-out)+' von '+list.length+' kommen</span>')+'</div>';
     if(!(d&&d.off)){
-      if(!ab.length&&!la.length)h+='<div class="mut" style="margin-top:6px">Alle kommen.</div>';
-      ab.concat(la).forEach(k=>{const s=S[k.id];h+='<div class="line"><span class="tag '+s+'">'+NAMES[s]+'</span><b>'+esc(k.name)+'</b>'+kc(k.k)+(N[k.id]?'<span class="note">📝 '+esc(N[k.id])+'</span>':'')+'</div>'});
+      if(!ev.length)h+='<div class="mut" style="margin-top:6px">Alle kommen.</div>';
+      ev.forEach(k=>{const s=S[k.id];h+='<div class="line"><span class="tag '+s+'">'+NAMES[s]+'</span><b>'+esc(k.name)+'</b>'+kc(k.k)+(N[k.id]?'<span class="note">'+esc(N[k.id])+'</span>':'')+'</div>'});
     }
     h+='</div>';
   });
   const wc=Object.keys(comps).filter(id=>comps[id].date>=week&&comps[id].date<=addDays(week,6)).sort((x,y)=>comps[x].date.localeCompare(comps[y].date));
   wc.forEach(id=>{const c=comps[id],yes=kids.filter(k=>(c.p||{})[k.id]==='Y').length;
-    h+='<div class="card tap" data-wc="'+id+'"><div class="between"><div><div class="big">🏆 '+esc(c.name||'Wettkampf')+'</div><div class="mut">'+esc(cdate(c))+(c.place?' · '+esc(c.place):'')+'</div></div><span class="pill">'+yes+' dabei</span></div></div>'});
+    h+='<div class="card tap" data-wc="'+id+'"><div class="between"><div><div class="big">'+esc(c.name||'Wettkampf')+'</div><div class="mut">'+esc(cdate(c))+(c.place?' · '+esc(c.place):'')+'</div></div><span class="pill">'+yes+' dabei</span></div></div>'});
   a.innerHTML=h;
   $('#pw').onclick=()=>{week=addDays(week,-7);render(true)};
   $('#nw').onclick=()=>{week=addDays(week,7);render(true)};
-  a.querySelectorAll('[data-ds]').forEach(c=>c.onclick=()=>{date=c.dataset.ds;tab='day';openNote=null;render(true)});
+  a.querySelectorAll('[data-ds]').forEach(c=>c.onclick=()=>{date=c.dataset.ds;tab='day';openNote=null;openPick=null;render(true)});
   a.querySelectorAll('[data-wc]').forEach(c=>c.onclick=()=>{compOpen=c.dataset.wc;tab='comp';render(true)});
 }
 
@@ -187,8 +172,8 @@ function renderComps(a){
   const past=ids.filter(i=>comps[i].date&&comps[i].date<t).sort((x,y)=>comps[y].date.localeCompare(comps[x].date));
   let h='';
   if(showCF){
-    h+='<div class="card"><div class="big">Neuer Wettkampf</div><input id="dn" type="text" placeholder="Name, z. B. Kreismeisterschaft" value="'+esc(draft.name)+'"><div class="lbl">Datum (kann leer bleiben, wenn es noch nicht feststeht)</div><input id="dd" type="date" value="'+esc(draft.date)+'" style="margin-top:0"><input id="dp" type="text" placeholder="Ort" value="'+esc(draft.place)+'"><input id="dz" type="text" placeholder="Notiz" value="'+esc(draft.note)+'"><button class="btn wide" id="cadd">Speichern</button><button class="btn g wide" id="ccl">Abbrechen</button></div>';
-  }else h+='<button class="btn wide" id="cnew" style="margin:0 0 12px">+ Wettkampf eintragen</button>';
+    h+='<div class="card"><div class="big">Neuer Wettkampf</div><input id="dn" type="text" placeholder="Name, z. B. Kreismeisterschaft" value="'+esc(draft.name)+'"><div class="lbl">Datum (leer lassen, wenn es noch nicht feststeht)</div><input id="dd" type="date" value="'+esc(draft.date)+'" style="margin-top:0"><input id="dp" type="text" placeholder="Ort" value="'+esc(draft.place)+'"><input id="dz" type="text" placeholder="Notiz" value="'+esc(draft.note)+'"><button class="btn wide" id="cadd">Speichern</button><button class="btn g wide" id="ccl">Abbrechen</button></div>';
+  }else h+='<button class="btn wide" id="cnew" style="margin:0 0 12px">Wettkampf eintragen</button>';
   if(!ids.length)h+='<p class="mut">Noch keine Wettkämpfe eingetragen.</p>';
   if(up.length)h+='<div class="lbl">Kommende</div>';
   up.forEach(i=>h+=compCard(i));
@@ -200,7 +185,7 @@ function renderComps(a){
   if($('#ccl'))$('#ccl').onclick=()=>{showCF=false;render(true)};
   if($('#cadd'))$('#cadd').onclick=()=>{dr();if(!draft.name.trim())return;const id='w'+Date.now().toString(36);comps[id]={name:draft.name.trim(),date:draft.date,place:draft.place.trim(),note:draft.note.trim(),p:{}};draft={name:'',date:'',place:'',note:''};showCF=false;compOpen=id;render(true);saveComp(id)};
   a.querySelectorAll('[data-co]').forEach(e=>e.onclick=()=>{compOpen=compOpen===e.dataset.co?null:e.dataset.co;render(true)});
-  a.querySelectorAll('.cf').forEach(i=>i.onchange=()=>{const f=i.dataset.f;updComp(i.dataset.id,c=>{c[f]=i.value.trim?i.value.trim():i.value})});
+  a.querySelectorAll('.cf').forEach(i=>i.onchange=()=>{const f=i.dataset.f;updComp(i.dataset.id,c=>{c[f]=i.value.trim()})});
   a.querySelectorAll('.cs').forEach(b=>b.onclick=()=>updComp(b.dataset.id,c=>{const s=c.p[b.dataset.k]||'O',nx=s==='O'?'Y':s==='Y'?'N':'O';if(nx==='O')delete c.p[b.dataset.k];else c.p[b.dataset.k]=nx}));
   a.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{
     if(pendingDel===b.dataset.cd){const id=b.dataset.cd;delete comps[id];pendingDel=null;compOpen=null;render(true);deleteDoc(doc(db,'comps',id)).catch(fail)}
@@ -208,30 +193,212 @@ function renderComps(a){
 }
 function compCard(id){
   const c=comps[id],P=c.p||{},yes=kids.filter(k=>P[k.id]==='Y').length;
-  let h='<div class="card"><div class="between tap" data-co="'+id+'"><div><div class="big">🏆 '+esc(c.name||'Wettkampf')+'</div><div class="mut">'+esc(cdate(c))+(c.place?' · '+esc(c.place):'')+'</div></div><span class="pill">'+yes+' dabei</span></div>';
-  if(c.note&&compOpen!==id)h+='<div class="note">📝 '+esc(c.note)+'</div>';
+  let h='<div class="card"><div class="between tap" data-co="'+id+'"><div><div class="big">'+esc(c.name||'Wettkampf')+'</div><div class="mut">'+esc(cdate(c))+(c.place?' · '+esc(c.place):'')+'</div></div><span class="pill">'+yes+' dabei</span></div>';
+  if(c.note&&compOpen!==id)h+='<div class="note">'+esc(c.note)+'</div>';
   if(compOpen===id){
     h+='<input class="cf" data-id="'+id+'" data-f="name" type="text" value="'+esc(c.name||'')+'" placeholder="Name"><input class="cf" data-id="'+id+'" data-f="date" type="date" value="'+esc(c.date||'')+'"><input class="cf" data-id="'+id+'" data-f="place" type="text" value="'+esc(c.place||'')+'" placeholder="Ort"><input class="cf" data-id="'+id+'" data-f="note" type="text" value="'+esc(c.note||'')+'" placeholder="Notiz">';
-    h+='<div class="lbl">Wer macht mit? Tippen: Offen → Dabei → Nicht dabei</div>';
+    h+='<div class="lbl">Wer macht mit? Tippen: Offen, Dabei, Nicht dabei</div>';
     groups(kids).forEach(([g,m])=>{h+=gh(g,m.length);m.forEach(k=>{const s=P[k.id]||'O';h+='<div class="row"><div class="nm">'+esc(k.name)+'</div><button class="st cs '+s+'" data-id="'+id+'" data-k="'+esc(k.id)+'">'+NAMES[s]+'</button></div>'})});
     h+='<button class="chip sm rm" data-cd="'+id+'" style="margin-top:12px">'+(pendingDel===id?'Nochmal tippen zum Löschen':'Wettkampf löschen')+'</button>';
   }
   return h+'</div>';
+}const PA=['Boden','Ringe','Sprung','Barren','Reck'];
+const PRG={
+Boden:{
+K1:{c:'2 Pflicht + 4 Wahl',e:[
+['A','P','3–5 Schritte (dynamischer Anlauf), Strecksprung','Beidbeiniger Absprung; Strecksprung in I-Pose, Arme Vor-Hochhalte'],
+['B','P','Rolle vw. (Hüftwinkel mind. 90°)','Abrollen über C+ Pose; aktive Stützphase; Beine gestreckt'],
+['1','W','Kerze --, Abrollen vw. zur Hochhalte','Hüfte gestreckt; Halten 2 s; Aufrollen ohne Abstützen'],
+['2','W','Rolle rw. (auch auf schiefer Ebene / mit gestr. Beinen)','Füsse nah hinter die Hände; Blick zu den Knien, runder Rücken'],
+['3','W','Hochschwingen zum Handstand und zurück (mind. 80°)','Aufschwung in C+ Pose; Beine geschlossen; Abschwung in C+ Pose'],
+['4','W','Rad','Beinwinkel mind. 90°; durch die Vertikale; beim ersten Fusskontakt Körper noch seitwärts'],
+['5','W','Strecksprung mit ½ Drehung','I-Pose im Sprung; Drehung 180°'],
+['6','W','Nachstellhüpfer','Dynamisch; im Sprung Schliessen der Beine hintereinander'],
+['7','W','Rumpfbeugen vw. aus Hochhalte zum Grätschstand -- / Langsitz -- / Grätschsitz --','Fliessend; Grätschstand 90°, Lang-/Grätschsitz mind. 45°; Halten 2 s'],
+['8','W','Seitspagat -- / Querspagat --','Beine auf einer Geraden; Halten 2 s']]},
+K2:{c:'2 Pflicht + 4 Wahl',e:[
+['A','P','Rolle rw. / Rolle rw. mit gestr. Beinen','Harmonisch; Füsse nah hinter die Hände; runder Rücken'],
+['B','P','Hochschwingen zum Handstand und zurück (mind. 80°) – oder – und abrollen','Aufschwung C+; Handstand in I-Pose; Abrollen über C+, Hüftwinkel mind. 90°'],
+['1','W','Rolle vw. (Hüftwinkel mind. 90°)','Arme geb. oder gestr.; aktive Stützphase; Beine gestreckt'],
+['2','W','Kopfstand --','I-Pose; Halten 2 s; Senken oder Abrollen erlaubt'],
+['3','W','Rad','Beinwinkel mind. 90°; durch die Vertikale'],
+['4','W','Rad mit ¼ Dr.','Ausgangsposition gerade; Endposition in Richtung Ausgang; 2. Bein schliesst nach vorne'],
+['5','W','Strecksprung mit ½ Drehung','I-Pose; Drehung 180°'],
+['6','W','Rösslisprung','Dynamisch; beide Knie mind. Hüfthöhe; 2. Spielbein mind. horizontal'],
+['7','W','Standwaage vl. --','Heben und Senken über Arabesque; Fuss mind. Schulterhöhe; Halten 2 s'],
+['8','W','Seitspagat -- / Querspagat --','Beine auf einer Geraden; Halten 2 s'],
+['9','W','Sprungrolle vw.','Beidbeiniger Absprung; Hüftwinkel mind. 120°; Flugphase C+']]},
+K3:{c:'2 Pflicht + 4 Wahl',e:[
+['A','P','Rad mit ¼ Dr.','Ausgangsposition gerade; Beinwinkel mind. 90°; 2. Bein schliesst nach vorne'],
+['B','P','Hochschwingen zum Handstand und abrollen (auch mit gestr. Beinen zum Stand/Grätschstand)','Handstand in I-Pose; Abrollen über C+, Hüftwinkel mind. 120°; Arme gestreckt'],
+['1','W','Rolle rw. / Rolle rw. mit gestr. Beinen','Arme gestreckt; Füsse nah hinter die Hände'],
+['2','W','Rolle vw. (Hüftwinkel mind. 120°) / zum Grätschstand','Aktive Stützphase; Beine gestreckt'],
+['3','W','Sprungrolle vw.','Hüftwinkel mind. 120°; Flugphase C+'],
+['4','W','Handstandhüpfen und abrollen mit gestr. Armen','Dynamisch; Handstandhüpfen zur I-Pose; Abrollen Hüftwinkel mind. 120°'],
+['5','W','Radwende (Rondat) und Strecksprung','Stützaufnahme mind. ¼ Dr.; Beine vor der Vertikalen geschlossen; Strecksprung in I-Pose'],
+['6','W','Schersprung','1. Bein mind. horizontal; Scheren mind. 120°; Oberkörper aufrecht'],
+['7','W','Kopfstand --','I-Pose; Halten 2 s'],
+['8','W','Standwaage vl. -- / Spreizwaage sl. --','Fuss mind. Schulterhöhe; Halten 2 s'],
+['9','W','Seitspagat -- / Querspagat --','Beine auf einer Geraden; Halten 2 s']]},
+K4:{c:'2 Pflicht + 4 Wahl',e:[
+['A','P','Radwende (Rondat) und Strecksprung','Stützaufnahme mind. ¼ Dr.; Strecksprung in I-Pose'],
+['B','P','Sprungrolle vw.','Hüftwinkel mind. 120°; Flugphase C+; Abrollen über C+'],
+['1','W','Aus Kauerstellung: Aufrollen zum Handstand (Beinhaltung geh./gegr. oder geb.)','Fliessende Rollbewegung in den Handstand; Senken oder Abrollen erlaubt'],
+['2','W','Rolle rw. / Rolle rw. mit gestr. Beinen','Arme gestreckt; Füsse sofort nah hinter die Hände'],
+['3','W','Rolle rw. durch den Handstand mind. 80° (Streuli) / mit geb. Armen','Harmonische Rollbewegung über C+ Pose durch den Handstand'],
+['4','W','Handstandhüpfen und abrollen mit gestr. Armen','Dynamisch; Abrollen Hüftwinkel mind. 120°; Arme gestreckt'],
+['5','W','Hochschwingen zum Handstand und abrollen (auch mit gestr. Beinen zum Stand/Grätschstand)','Handstand in I-Pose; Abrollen Hüftwinkel mind. 120°'],
+['6','W','Rösslisprung mit ½ Dr.','Dynamisch; 180°-Drehung wird eingehalten; Beide Knie mind. Hüfthöhe'],
+['7','W','Standwaage vl. -- / Spreizwaage sl. --','Fuss mind. Schulterhöhe; Halten 2 s'],
+['8','W','Seitspagat -- / Querspagat --','Beine auf einer Geraden; Halten 2 s'],
+['9','W','Bögli rw.','Bein zu Beginn mind. 90°; Bewegung über den Spreizhandstand; Aufrichten über C+'],
+['10','W','Winkel -- oder Grätschwinkelstütz --','Beine parallel zum Boden; Schultern über den Händen; Halten 2 s']]}},
+Ringe:{
+K1:{c:'Pflichtübung',e:[
+['A','P','Selbständiges Heben in den Sturzhang, Ziehen oder Anstossen und Loslassen im Sturzhang','Technik frei; fliessend und selbständig; Endpose Sturzhang mit gestreckten Beinen'],
+['B','P','Rückschaukeln im Sturzhang','Blick zu den Knien (C+)'],
+['C','P','Vorschaukeln im Sturzhang und Senken zum Hang','Dynamisch; Abschwung über C+ Pose; Hüftwinkel nach vorne-oben öffnen'],
+['D','P','Rück- und Vorschaukeln im Hang','Ende Rückschaukeln leichte C-; Kurbet vor, bei und nach dem Bodenkontakt; Ende Vorschaukeln C+'],
+['E','P','Rück- und Vorschaukeln im Hang','Wie D'],
+['F','P','Rückschaukeln zum Niedersprung','Loslassen im Umkehrpunkt; über C+ Pose zur Landung']]},
+K2:{c:'Pflichtübung',e:[
+['A','P','Anfangsschwünge','Beginn spätestens am Ende des 3. Vorschaukelns'],
+['B','P','Vorschaukeln und Heben des geb. Körpers zum Sturzhang geb.','Ende Vorschaukeln C+; Heben über C+; Beine gestreckt'],
+['C','P','Rückschaukeln im Sturzhang','Blick zu den Knien (C+)'],
+['D','P','Vorschaukeln im Sturzhang und Senken zum Hang','Dynamisch; Abschwung über C+'],
+['E','P','Rück- und Vorschaukeln im Hang','Kurbet vor, bei und nach dem Bodenkontakt'],
+['F','P','Rückschaukeln zum Niedersprung','Loslassen im Umkehrpunkt; über C+ zur Landung']]},
+K3:{c:'Pflichtübung',e:[
+['A','P','Anfangsschwünge','Beginn spätestens am Ende des 3. Vorschaukelns'],
+['B','P','Vorschaukeln und Heben des geb. Körpers zum Sturzhang geb.','Heben über C+; Beine gestreckt'],
+['C','P','3x Schaukeln im Sturzhang, Öffnen zum Strecksturzhang C+ (hinten, vorne, hinten)','Öffnen bis zum Umkehrpunkt beendet; Strecksturzhang spätestens beim 3. Mal'],
+['D','P','Vorschaukeln im Sturzhang und Senken zum Hang','Dynamisch; Abschwung über C+'],
+['E','P','Rückschaukeln zum Niedersprung','Loslassen im Umkehrpunkt; über C+ zur Landung']]},
+K4:{c:'2 Pflicht + 3 Wahl',e:[
+['A','P','Vorschaukeln und Heben des gestr. Körpers zum Sturzhang geb.','Heben über C+ Pose; Beine gestreckt'],
+['B','P','Schaukeln im Sturzhang, Öffnen zum Strecksturzhang C+','Vor- oder Rückschaukeln; Öffnen bis zum Umkehrpunkt beendet'],
+['1','W','Vorschaukeln mit ½ Drehung','Ende Vorschaukeln C+; Körperstreckung mit ½ Dr. zur I-Pose'],
+['2','W','Vorschaukeln im Sturzhang geb./gegr. und Senken zum Hang (auch mit ½ Dr.)','Dynamisch; Abschwung über C+'],
+['3','W','Rückschaukeln und Heben des geb. Körpers mit geb. oder gestr. Armen zum Sturzhang','Ende Rückschaukeln leichte C-; schnelle Kurbetbewegung'],
+['4','W','Auskugeln aus dem Rückschaukeln im Sturzhang in den Hang','Aktives Öffnen des Hüftwinkels in C+; grosse Kreisbewegung der Arme zur I-Pose'],
+['5','W','Schaukeln im Sturzhang, Öffnen zum Strecksturzhang C+ (nur mit K4-B)','Öffnen bis zum Umkehrpunkt beendet'],
+['6','W','Vorschaukeln und Salto rw. (geh./geb./gestr.) zum Niedersprung','Lösen der Hände am Ende des Vorschaukelns; Schulterwinkel offen'],
+['7','W','Vorschaukeln mit ½ Dr. zum Niedersprung','Ende Vorschaukeln C+; über C+ Pose zur Landung']]}},
+Sprung:{
+K1:{c:'1 Sprung, 2 Versuche (der bessere zählt)',e:[['','P','Strecksprung','Mit «Booster» so flach wie möglich, Landung auf 16 cm Matte; Strecken zur I-Pose; Füsse mind. Kniehöhe; max. 1 Körperlänge weit']]},
+K2:{c:'1 Sprung, 2 Versuche (der bessere zählt)',e:[['','P','Sprungrolle auf 80 cm','«Booster» so steil wie möglich; oberste Lage 40 cm Matte; gleichbleibende C+ Pose; Abrollen Hüftwinkel mind. 120°; Hüfte mind. Schulterhöhe']]},
+K3:{c:'1 Sprung, 2 Versuche (der bessere zählt)',e:[['','P','¾ Salto vw. gehockt zur Rückenlage auf 120 cm','Oberste Lage 40 cm Matte; aktives Einrollen; Drehachse auf Handhöhe; Landung in I-Pose auf dem Rücken']]},
+K4:{c:'1 Sprung, 2 Versuche (der bessere zählt)',e:[['','P','Salto vw. gehockt','Aktives Einrollen mit Anfersen; Strecken nach oben; Landung über I-Pose, abfedern zum Stand']]}},
+Barren:{
+K1:{c:'Pflichtübung',e:[
+['A','P','Sprung zum Stütz und Vschwg (ab Kasten)','Knie mind. Holmenhöhe; Arme gestreckt; Ende Vorschwung C+, Hüfte mind. Ellbogenhöhe'],
+['B','P','Rschwg und Vschwg','Rückschwung Hüfte mind. Schulterhöhe, I/C-; Vorschwung Hüfte mind. Ellbogenhöhe, C+'],
+['C','P','Rschwg und Vschwg','Wie B'],
+['D','P','Wende zum Niedersprung','Arme gestreckt; Hüfte mind. Schulterhöhe; Landung vorbereiten']]},
+K2:{c:'Pflichtübung',e:[
+['A','P','Sprung zum Stütz und Vschwg zum Grätschsitz (ab Kasten)','Kontrolliertes Aufsetzen; Körper im Grätschsitz gestreckt'],
+['B','P','Aus Grätschsitz: Heben der Beine zum Rschwg','Heben führt in C+ Pose über den Holmen zum Rschwg'],
+['C','P','Rschwg und Vschwg','Rückschwung Hüfte mind. Schulterhöhe; Vorschwung mind. Ellbogenhöhe'],
+['D','P','Rschwg und Vschwg','Wie C'],
+['E','P','Wende zum Niedersprung','Arme gestreckt; Hüfte mind. Schulterhöhe']]},
+K3:{c:'2 Pflicht + 3 Wahl',e:[
+['A','P','Vschwg und Rschwg (oder umgekehrt)','Vorschwung Hüfte mind. Ellbogenhöhe; Rückschwung Hüfte über Schulterhöhe'],
+['B','P','Aus Winkelstütz / Grätschsitz: Heben der Beine zum Rschwg','Heben in C+ Pose über den Holmen'],
+['1','W','Vschwg und Rschwg (oder umgekehrt)','Wie A'],
+['2','W','Rschwg / Heben (auch Grätschsitz, Sprung) zum Oberarmstand --','Fliessend; I-Pose im Oberarmstand; Halten 2 s'],
+['3','W','Aus Oberarmstand: Abrollen zum Grätschsitz','Fliessend; Hüfte über den Holmen; Körper gestreckt'],
+['4','W','Winkelstütz --','Aktives Stützen I bis leichtes C+; Beine parallel zu den Holmen; Halten 2 s'],
+['5','W','Kehre mit ½ Dr. / Flanke mit ¼ Dr. zum Niedersprung','C+ Pose am Ende des Vorschwungs; Hüfte mind. Ellbogenhöhe'],
+['6','W','Wende zum Niedersprung','Arme gestreckt; Rückschwung mind. 45° über den Holmen'],
+['7','W','Aus Grätschsitz: Rolle vw. zum Grätschsitz','Fliessend; Hüfte über Holmen; kontrolliertes Aufsetzen']]},
+K4:{c:'2 Pflicht + 3 Wahl',e:[
+['A','P','Rschwg / Heben (auch Grätschsitz, Sprung) zum Oberarmstand --','Fliessend; Absenken ab 45° beendet in I-Pose; Halten 2 s'],
+['B','P','Vschwg im Oberarmhang und Heben zur Kipplage','Fliessend; Heben zur Sturzhangposition über C+; Hüfte über Holmen'],
+['1','W','Winkelstütz --','Aktives Stützen I bis leichtes C+; Halten 2 s'],
+['2','W','Aus Oberarmstand: Abrollen zum Rschwg im Oberarmhang','Abrollen über Kerzenposition oder Kipplage; Hüfte über Holmen'],
+['3','W','Rschwg im Oberarmhang','Rückschwung in I / C- Pose; Hüfte höher als Schultern'],
+['4','W','Oberarmkippe zum Grätsch- oder Aussenquersitz','Hüfte über den Holmen; kontrolliertes Aufsetzen'],
+['5','W','Laufkippe / Schwebekippe / Schwungkippe (zum Grätsch-/Aussenquersitz oder Rschwg im Oberarmhang)','Strecken am Ende des Vorschwungs; Kippbewegung; Hüfte mind. Ellbogenhöhe'],
+['6','W','Kehre mit ½ Dr. / Flanke mit ¼ Dr. zum Niedersprung','C+ Pose am Ende des Vorschwungs; Hüfte mind. Ellbogenhöhe'],
+['7','W','Hochwende zum Niedersprung (mind. 80°)','Arme gestreckt; Rückschwung mind. 80° über den Holmen']]}},Reck:{
+K1:{c:'2 Pflicht + 2 Wahl',e:[
+['A','P','Aus Stand: Sprung zum Stütz (ohne Absprunghilfe) / Felgaufschwung / Felgaufzug','Arme im Stütz gestreckt; Kamm- oder Ristgriff; C+ beim Aufschwung; Endposition Stütz vl.'],
+['B','P','Aus Stütz: Rschwg zum Niedersprung','Ende Rückschwung I / C-; Füsse mind. Stangenhöhe; über C+ zur Landung'],
+['1','W','Einspreizen eines Beines zum Spreizsitz','Hüfte parallel zur Stange; Gewicht auf einem Arm'],
+['2','W','Spreizsitz ½ Dr. zum Stütz','Fliessend; Gewicht auf einem Arm; hinteres Bein, Hüfte, Körper in einer Linie'],
+['3','W','Aus Stütz: Rschwg (nur in Verbindung mit K1-4)','Ende Rückschwung I / C-; Füsse mind. Stangenhöhe'],
+['4','W','Felge rw.','C+ Pose während der Felge; Körper bleibt an der Stange']]},
+K2:{c:'2 Pflicht + 3 Wahl',e:[
+['A','P','Seitstand vl., Felgaufschwung / Felgaufzug','Kamm- oder Ristgriff; C+ beim Aufschwung; Beine geschlossen; Endposition Stütz vl.'],
+['B','P','Unterschwung zum Niedersprung','C+ bei der Felgbewegung; C- beim Unterschwung; Hüfte mind. Stangenhöhe'],
+['1','W','Einspreizen eines Beines zum Spreizsitz','Hüfte parallel zur Stange'],
+['2','W','Spreizsitz ½ Dr. zum Stütz vl.','Fliessend; Gewicht auf einem Arm'],
+['3','W','Aus Stütz: Rückschwung (nur mit K2-B oder K2-4)','Ende Rückschwung I / C-; Füsse mind. Stangenhöhe'],
+['4','W','Felge rw.','C+ Pose während der Felge; Drehung durch den Stütz'],
+['5','W','Aus Stütz: Rschwg zum Niedersprung','Griff darf gelöst werden; über C+ zur Landung'],
+['6','W','Aus Stand: Vor- und Rückschweben gegr. oder geb. zum Stand','Anspringen in C+; Arme gestreckt; Stand hinter der Stange, Griff nicht lösen']]},
+K3:{c:'2 Pflicht + 3 Wahl',e:[
+['A','P','Felge rw.','Ende Rückschwung I / C-; Füsse mind. Stangenhöhe; C+ während der Felge'],
+['B','P','Aus Stütz: Unterschwung zum Rschwg / zum Niedersprung','C+ bei der Felgbewegung; Hüfte mind. Stangenhöhe'],
+['1','W','Mühlumschwung vw.','Abheben aus dem Spreizsitz, Hüfte parallel zur Stange; Endposition Spreizsitz'],
+['2','W','Mühlaufschwung vw.','Strecken im Aufschwung (Kippstoss); Endposition Spreizsitz'],
+['3','W','Seitstand vl. Felgaufschwung / Felgaufzug / Hang, Felgaufzug','Kamm- oder Ristgriff; C+ beim Aufzug; Endposition Stütz'],
+['4','W','Aus Stand: Vor- und Rückschweben gegr. oder geb. zum Stand','Anspringen in C+; Arme gestreckt'],
+['5','W','Spreizsitz ½ Dr. zum Stütz vl. / Stütz rl. ½ Dr. zum Stütz vl.','Fliessend; Gewicht auf einem Arm'],
+['6','W','Im Hang: Rück- und Vschwg','Rückschwung endet in I-Pose, leicht C-, Schultern auf 60°; Vorschwung C+'],
+['7','W','Im Hang: Rschwg zum Niedersprung','Loslassen mit Kurbetbewegung im Umkehrpunkt; über C+ zur Landung']]},
+K4:{c:'2 Pflicht + 3 Wahl',e:[
+['A','P','Felge rw.','Ende Rückschwung I / C-; C+ während der Felge'],
+['B','P','Tiefreck: Unterschwünge zum Niedersprung (40306, 40308, 40309, 40311, 40314–40316, 40318) / Hochreck: Unterschwünge (40303–40318)','Beim Niedersprung C- Pose; beim Rückschwung Endphase I-Pose; Hüfte mind. Stangenhöhe'],
+['1','W','Mühlumschwung vw.','Abheben aus dem Spreizsitz; Endposition Spreizsitz'],
+['2','W','Mühlaufschwung vw.','Strecken im Aufschwung (Kippstoss); Hüfte parallel zur Stange'],
+['3','W','Seitstand vl. Felgaufzug / Felgaufschwung / Hang, Felgaufzug','C+ Pose mit geschlossenen Beinen; Endposition Stütz'],
+['4','W','Stütz vl., Aufgrätschen / Aufbücken zum Stand','Ende Rückschwung I / C-; Füsse mind. Stangenhöhe'],
+['5','W','Stütz rl., Aufhocken zum Stand','Fliessender Ablauf; rasches Ausstrecken der Beine'],
+['6','W','Stütz vl., Durchhocken zum Spreizsitz','Hinteres Bein gestreckt; Endposition Spreizsitz'],
+['7','W','7/8 Bückumschwung vw. mit Griffwechsel','Gestreckte Beine; Körperschwerpunkt mind. 45° über Horizontale'],
+['8','W','Laufkippe / Schwungkippe / Schwebekippe','Strecken am Ende des Vorschwungs; Rückschwung Füsse mind. Stangenhöhe'],
+['9','W','Spreizsitz ½ Dr. zum Stütz vl. / Stütz rl. oder vl. ½ Dr.','Fliessend; Körper bleibt gestreckt'],
+['10','W','Schwunganreissen / Konterschwung','Fliessende Kurbetbewegung; Unterschwung zur I / C- Pose'],
+['11','W','Im Hang: Rschwg','Rückschwung endet in I / C- Pose, Schultern 80°'],
+['12','W','Aus Stand: Vor- und Rückschweben gegr. oder geb. zum Stand','Anspringen in C+; Arme gestreckt'],
+['13','W','Hangkehre zum Niedersprung','Füsse mind. Stangenhöhe; Körperstreckung mit ½ Drehung; über C+ zur Landung']]}}
+};
+
+function exTop(){return '<div class="seg"><button class="chip '+(exView==='kids'?'on':'')+'" data-ev="kids">Pro Kind</button><button class="chip '+(exView==='prog'?'on':'')+'" data-ev="prog">Wettkampfprogramm</button></div>'}
+function bindTop(a){a.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{exView=b.dataset.ev;render(true)})}
+function renderPrg(a){
+  let h=exTop()+'<div class="seg">'+KS.map(k=>'<button class="chip '+(exK===k?'on':'')+'" data-xk="'+k+'">'+k+'</button>').join('')+'</div>';
+  h+='<div class="seg">'+PA.map(g=>'<button class="chip sm '+(pa===g?'on':'')+'" data-pa="'+g+'">'+g+'</button>').join('')+'</div>';
+  const d=(PRG[pa]||{})[exK];
+  if(!d)h+='<div class="card"><p class="mut" style="margin:0">Für '+exK+' steht im Wettkampfprogramm 2026 (Einzelgeräteturnen) nichts. Das Programm enthält nur K1–K4.</p></div>';
+  else{
+    h+='<div class="card"><div class="big">'+exK+' '+pa+'</div><p class="mut" style="margin:4px 0 8px">'+d.c+' · P = Pflicht, W = Wahl</p>';
+    d.e.forEach(e=>{h+='<div class="el"><div class="cd">'+(e[0]?exK+'-'+e[0]:exK)+'<span class="pw '+e[1]+'">'+(e[1]==='P'?'Pflicht':'Wahl')+'</span></div><div class="tt">'+esc(e[2])+'</div><div class="ex2">'+esc(e[3])+'</div></div>'});
+    h+='</div>';
+  }
+  h+='<p class="mut" style="font-size:12px">Quelle: STV Wettkampfprogramm 2026, Einzelgeräteturnen. Kurzfassung – massgebend ist das offizielle PDF.</p>';
+  a.innerHTML=h;bindTop(a);
+  a.querySelectorAll('[data-xk]').forEach(b=>b.onclick=()=>{exK=b.dataset.xk;render(true)});
+  a.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{pa=b.dataset.pa;render(true)});
 }
-  if(!force&&ae&&ae.tagName==='INPUT'&&ae.type==='text'&&a.contains(ae))return;
-  if(!authKnown){a.innerHTML='<p class="mut">Lädt…</p>';return}
-  if(!user){renderLogin(a);return}
-  if(loginErr){a.innerHTML='<p class="err">'+esc(loginErr)+'</p>';return}
-  if(!loaded.r||!loaded.d||!loaded.c){a.innerHTML='<p class="mut">Lädt…</p>';return}
-  ({day:renderDay,week:renderWeek,comp:renderComps,stats:renderStats,kids:renderKids})[tab](a);
+function renderEx(a){
+  if(exView==='prog')return renderPrg(a);
+  const m=kids.filter(k=>k.k===exK).sort(byName);
+  let h=exTop()+'<div class="seg">'+KS.map(k=>'<button class="chip '+(exK===k?'on':'')+'" data-xk="'+k+'">'+k+'</button>').join('')+'</div>';
+  h+='<div class="card"><div class="big">Gemeinsame Übungen '+exK+'</div><p class="mut" style="margin:4px 0 0">Gilt automatisch für alle Kinder der Gruppe, solange bei einem Kind nichts Eigenes steht.</p><div class="grid2">'+GER.map(([g,n])=>'<div><label>'+n+'</label><input class="xd" data-g="'+g+'" type="text" value="'+esc(defOf(exK,g))+'"></div>').join('')+'</div></div>';
+  h+='<div class="lbl">Einzelne Kinder '+exK+'</div>';
+  if(!m.length)h+='<p class="mut">In '+exK+' ist noch kein Kind eingeteilt.</p>';
+  m.forEach(k=>{const x=k.x||{},own=Object.keys(x).length,id=esc(k.id);
+    h+='<div class="card"><div class="between"><b>'+esc(k.name)+'</b>'+(own?'<button class="chip sm" data-xr="'+id+'">Wie Gruppe</button>':'<span class="pill">wie Gruppe</span>')+'</div><div class="grid2">'+GER.map(([g,n])=>'<div><label>'+n+'</label><input class="xk" data-id="'+id+'" data-g="'+g+'" type="text" placeholder="'+esc(defOf(exK,g))+'" value="'+esc(x[g]||'')+'"></div>').join('')+'</div></div>';
+  });
+  a.innerHTML=h;bindTop(a);
+  a.querySelectorAll('[data-xk]').forEach(b=>b.onclick=()=>{exK=b.dataset.xk;render(true)});
+  a.querySelectorAll('.xd').forEach(i=>i.onchange=()=>{exDef[exK]=Object.assign({},exDef[exK]||{});exDef[exK][i.dataset.g]=i.value.trim();render(true);saveEx()});
+  a.querySelectorAll('.xk').forEach(i=>i.onchange=()=>{const k=kids.find(z=>z.id===i.dataset.id),x=Object.assign({},k.x||{}),v=i.value.trim();if(v)x[i.dataset.g]=v;else delete x[i.dataset.g];updKid(k.id,{x})});
+  a.querySelectorAll('[data-xr]').forEach(b=>b.onclick=()=>updKid(b.dataset.xr,{x:{}}));
 }
-function renderLogin(a){
-  a.innerHTML='<div class="card"><div class="big">Willkommen 👋</div><p class="mut">Bitte gib das Team-Passwort ein.</p><input id="pw" type="password" placeholder="Passwort"><button class="btn wide" id="go">Los</button><p class="err" id="le">'+esc(loginErr)+'</p></div>';
-  const go=async()=>{const p=$('#pw').value;if(!p)return;
-    try{await signInWithEmailAndPassword(auth,TEAM_EMAIL,p);loginErr=''}
-    catch(e){loginErr='Falsches Passwort.';$('#le').textContent=loginErr}};
-  $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};
-}
+
 function countedDays(){
   const ids=Object.keys(days).sort();if(!ids.length)return[];
   const end=fmt(new Date()),out=[];
@@ -242,23 +409,34 @@ function renderStats(a){
   const all=countedDays();
   const years=[...new Set(all.map(d=>d.slice(0,4)))];
   const use=all.filter(d=>yr==='all'||d.startsWith(yr));
-  let h='<div class="card"><div class="chips" style="margin-top:0"><select id="yr" style="width:auto;margin:0"><option value="all">Alle Zeiten</option>'+years.map(y=>'<option value="'+y+'"'+(y===yr?' selected':'')+'>'+y+'</option>').join('')+'</select><select id="kf" style="width:auto;margin:0"><option value="all">Alle Kategorien</option>'+KS.map(k=>'<option value="'+k+'"'+(k===kf?' selected':'')+'>'+k+'</option>').join('')+'</select></div><p class="mut" style="margin:10px 0 0">'+use.length+' Training'+(use.length===1?'':'s')+' · jedes Training zählt automatisch, außer es ist als „Fällt aus“ markiert.</p></div>';
+  let h='<div class="seg"><button class="chip '+(sv==='all'?'on':'')+'" data-sv="all">Übersicht</button><button class="chip '+(sv==='un'?'on':'')+'" data-sv="un">Unabgemeldet</button></div>';
+  h+='<div class="card"><div class="chips" style="margin-top:0"><select id="yr" style="width:auto;margin:0"><option value="all">Alle Zeiten</option>'+years.map(y=>'<option value="'+y+'"'+(y===yr?' selected':'')+'>'+y+'</option>').join('')+'</select><select id="kf" style="width:auto;margin:0"><option value="all">Alle Kategorien</option>'+KS.map(k=>'<option value="'+k+'"'+(k===kf?' selected':'')+'>'+k+'</option>').join('')+'</select></div><p class="mut" style="margin:10px 0 0">'+use.length+' Training'+(use.length===1?'':'s')+' gezählt. Abgemeldet und unabgemeldet zählen als Fehlen, „Zu spät“ und „Früher gegangen“ als anwesend. Ausgefallene Trainings zählen nicht.</p></div>';
   const rows=kids.filter(k=>kf==='all'||k.k===kf).map(k=>{
-    const el=use.filter(d=>assigned(k,tkey(d)));let ab=0,la=0;
-    el.forEach(d=>{const s=((days[d]||{}).s||{})[k.id];if(s==='A')ab++;if(s==='L')la++});
-    return{k,ab,la,n:el.length,pct:el.length?Math.round((el.length-ab)/el.length*100):null}})
-  .sort((x,y)=>(x.pct===null?101:x.pct)-(y.pct===null?101:y.pct));
-  if(!rows.length)h+='<p class="mut">Keine Kinder.</p>';
-  rows.forEach(r=>{h+='<div class="row" style="display:block"><div class="between"><div><b>'+esc(r.k.name)+'</b> '+kc(r.k.k)+'<div class="mut">Gefehlt '+r.ab+' · Zu spät '+r.la+' · von '+r.n+'</div></div><div class="pct">'+(r.pct===null?'—':r.pct+'%')+'</div></div><div class="bar"><i style="width:'+(r.pct||0)+'%"></i></div></div>'});
+    const el=use.filter(d=>assigned(k,tkey(d)));let ab=0,un=0,la=0,ea=0;
+    el.forEach(d=>{const s=((days[d]||{}).s||{})[k.id];if(s==='A')ab++;else if(s==='U')un++;else if(s==='L')la++;else if(s==='E')ea++});
+    return{k,ab,un,la,ea,n:el.length,pct:el.length?Math.round((el.length-ab-un)/el.length*100):null}});
+  if(sv==='un'){
+    const r2=rows.filter(r=>r.un>0).sort((x,y)=>y.un-x.un||byName(x.k,y.k));
+    const tot=rows.reduce((s,r)=>s+r.un,0);
+    h+='<div class="tiles" style="grid-template-columns:1fr 1fr">'+tile(tot,'Unabgemeldet gesamt','un')+tile(r2.length,'Kinder betroffen','late')+'</div>';
+    if(!r2.length)h+='<p class="mut">Niemand hat unabgemeldet gefehlt.</p>';
+    r2.forEach(r=>{h+='<div class="row" style="display:block"><div class="between"><div><b>'+esc(r.k.name)+'</b> '+kc(r.k.k)+'<div class="mut">von '+r.n+' Trainings</div></div><div class="pct un">'+r.un+'×</div></div><div class="bar"><i style="width:'+Math.round(r.un/r.n*100)+'%;background:var(--un)"></i></div></div>'});
+  }else{
+    rows.sort((x,y)=>(x.pct===null?101:x.pct)-(y.pct===null?101:y.pct));
+    if(!rows.length)h+='<p class="mut">Keine Kinder.</p>';
+    rows.forEach(r=>{h+='<div class="row" style="display:block"><div class="between"><div><b>'+esc(r.k.name)+'</b> '+kc(r.k.k)+'<div class="mut">Abgemeldet '+r.ab+' · Unabgemeldet '+r.un+' · Zu spät '+r.la+' · Früher gegangen '+r.ea+' · von '+r.n+'</div></div><div class="pct">'+(r.pct===null?'—':r.pct+'%')+'</div></div><div class="bar"><i style="width:'+(r.pct||0)+'%"></i></div></div>'});
+  }
   a.innerHTML=h;
   $('#yr').onchange=e=>{yr=e.target.value;render(true)};
   $('#kf').onchange=e=>{kf=e.target.value;render(true)};
+  a.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{sv=b.dataset.sv;render(true)});
 }
+
 function renderKids(a){
   let h='';
   if(showAdd){
     h+='<div class="card"><div class="big">Kind hinzufügen</div><input id="nm" type="text" placeholder="Name des Kindes" value="'+esc(addName)+'"><div class="lbl">Kategorie</div><div class="chips" style="margin-top:0">'+KS.map(k=>'<button class="chip '+(addK===k?'on':'')+'" data-ak="'+k+'">'+k+'</button>').join('')+'</div><div class="lbl">Training</div><div class="chips" style="margin-top:0"><button class="chip '+(addD.mi?'on':'')+'" data-ad="mi">Mittwoch</button><button class="chip '+(addD.do?'on':'')+'" data-ad="do">Donnerstag</button></div><button class="btn wide" id="add">Hinzufügen</button><button class="btn g wide" id="cl">Fertig</button></div>';
-  }else h+='<button class="btn wide" id="sh" style="margin:0 0 6px">+ Kind hinzufügen</button>';
+  }else h+='<button class="btn wide" id="sh" style="margin:0 0 6px">Kind hinzufügen</button>';
   groups(kids).forEach(([g,m])=>{
     h+=gh(g,m.length);
     m.forEach(k=>{const dd=k.d||['mi','do'],id=esc(k.id);
@@ -267,11 +445,11 @@ function renderKids(a){
   });
   h+='<button class="btn g wide" id="out">Abmelden</button>';
   a.innerHTML=h;
+  const add=()=>{const v=addName.trim();if(!v)return;const d=[];if(addD.mi)d.push('mi');if(addD.do)d.push('do');
+    kids=kids.concat([{id:'k'+Date.now().toString(36)+Math.floor(Math.random()*99),name:v,k:addK,d}]);addName='';render(true);saveKids()};
   if($('#sh'))$('#sh').onclick=()=>{showAdd=true;render(true)};
   if($('#cl'))$('#cl').onclick=()=>{showAdd=false;render(true)};
   if($('#nm')){$('#nm').oninput=e=>{addName=e.target.value};$('#nm').onkeydown=e=>{if(e.key==='Enter')add()}}
-  const add=()=>{const v=addName.trim();if(!v)return;const d=[];if(addD.mi)d.push('mi');if(addD.do)d.push('do');
-    kids=kids.concat([{id:'k'+Date.now().toString(36)+Math.floor(Math.random()*99),name:v,k:addK,d}]);addName='';render(true);saveKids()};
   if($('#add'))$('#add').onclick=add;
   a.querySelectorAll('[data-ak]').forEach(b=>b.onclick=()=>{addK=b.dataset.ak;render(true)});
   a.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{addD[b.dataset.ad]=!addD[b.dataset.ad];render(true)});
