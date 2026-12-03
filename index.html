@@ -89,7 +89,66 @@ const fbapp = initializeApp(firebaseConfig);
 const auth = getAuth(fbapp);
 const db = getFirestore(fbapp);
 
-const $ = s  if(!user){renderLogin(a);return}
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const fmt = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const DAYS=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const label = s => { const d=pd(s); return DAYS[d.getDay()]+', '+d.getDate()+'. '+MON[d.getMonth()]; };
+const short = s => { const d=pd(s); return d.getDate()+'.'+(d.getMonth()+1)+'.'; };
+const TK={3:'mi',4:'do'};
+const tkey = s => TK[pd(s).getDay()]||null;
+const assigned = (k,t) => !t || (k.d||['mi','do']).includes(t);
+const addDays = (s,n) => { const d=pd(s); d.setDate(d.getDate()+n); return fmt(d); };
+const mondayOf = s => { const d=pd(s); d.setDate(d.getDate()-((d.getDay()+6)%7)); return fmt(d); };
+const KS=['K1','K2','K3','K4','K5'];
+const kc = k => k ? '<span class="kc '+k+'">'+k+'</span>' : '';
+const byName = (a,b) => a.name.localeCompare(b.name,'de');
+function groups(list){const out=[];[...KS,''].forEach(g=>{const m=list.filter(k=>(k.k||'')===g).sort(byName);if(m.length)out.push([g,m])});return out}
+const gh = (g,n) => '<div class="gh">'+(g?kc(g):'<span class="mut">Ohne Kategorie</span>')+'<span class="mut">'+n+'</span></div>';
+const clone = o => JSON.parse(JSON.stringify(o));
+const NAMES={P:'Kommt',A:'Abgemeldet',U:'Unabgemeldet',L:'Zu spät',E:'Früher gegangen',Y:'Dabei',N:'Nicht dabei',O:'Offen'};
+const cdate = c => c.date ? label(c.date)+' '+pd(c.date).getFullYear() : 'Datum noch offen';
+const PEN='<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg>';
+const tile = (n,l,c) => '<div class="tile"><b class="'+c+'">'+n+'</b><span>'+l+'</span></div>';
+const GER=[['boden','Boden'],['ringe','Ringe'],['reck','Reck'],['sprung','Sprung']];
+const DEFX={K1:{sprung:'Strecksprung',ringe:'Schaukelringe'}};
+
+let user=null,authKnown=false,kids=[],days={},comps={},exDef={},date=fmt(new Date()),tab='day',yr='all',kf='all',sv='all',ph='vor',week=mondayOf(fmt(new Date())),pendingDel=null,openNote=null,openPick=null,exK='K1',exView='kids',pa='Boden',loginErr='',unsubs=[],loaded={r:false,d:false,c:false,x:false},addK='K1',addD={mi:true,do:true},addName='',showAdd=false,showCF=false,compOpen=null,draft={name:'',date:'',place:'',note:''};
+
+const defOf=(K,g)=>{const e=exDef[K];if(e&&g in e)return e[g];return (DEFX[K]||{})[g]||''};
+const fail=()=>alert('Speichern hat nicht geklappt. Prüfe die Internetverbindung.');
+const saveDay=(d,obj)=>setDoc(doc(db,'days',d),obj).catch(fail);
+const saveKids=()=>setDoc(doc(db,'app','roster'),{kids}).catch(fail);
+const saveComp=id=>setDoc(doc(db,'comps',id),comps[id]).catch(fail);
+const saveEx=()=>setDoc(doc(db,'app','exercises'),exDef).catch(fail);
+function upd(fn){const cur=clone(days[date]||{s:{},n:{}});cur.s=cur.s||{};cur.n=cur.n||{};fn(cur);days[date]=cur;render(true);saveDay(date,cur)}
+function updKid(id,patch){kids=kids.map(k=>k.id===id?Object.assign({},k,patch):k);render(true);saveKids()}
+function updComp(id,fn){const c=clone(comps[id]);c.p=c.p||{};fn(c);comps[id]=c;render(true);saveComp(id)}
+
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;pendingDel=null;render(true)});
+
+function startListening(){
+  loaded={r:false,d:false,c:false,x:false};
+  const er=e=>{loginErr='Kein Zugriff: '+e.code;render(true)};
+  unsubs.push(onSnapshot(doc(db,'app','roster'),s=>{kids=(s.exists()&&s.data().kids)||[];loaded.r=true;render()},er));
+  unsubs.push(onSnapshot(doc(db,'app','exercises'),s=>{exDef=s.exists()?s.data():{};loaded.x=true;render()},er));
+  unsubs.push(onSnapshot(collection(db,'days'),q=>{const m={};q.forEach(x=>{m[x.id]=x.data()});days=m;loaded.d=true;render()},er));
+  unsubs.push(onSnapshot(collection(db,'comps'),q=>{const m={};q.forEach(x=>{m[x.id]=x.data()});comps=m;loaded.c=true;render()},er));
+}
+function stopListening(){unsubs.forEach(u=>u());unsubs=[]}
+onAuthStateChanged(auth,u=>{user=u;authKnown=true;stopListening();if(u)startListening();render(true)});
+
+function render(force){
+  const a=$('#app');
+  $('#nav').style.display=user?'flex':'none';
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const ae=document.activeElement;
+  if(!force&&ae&&ae.tagName==='INPUT'&&ae.type==='text'&&a.contains(ae))return;
+  if(!authKnown){a.innerHTML='<p class="mut">Lädt…</p>';return}
+  if(!user){renderLogin(a);return}
   if(loginErr){a.innerHTML='<p class="err">'+esc(loginErr)+'</p>';return}
   if(!loaded.r||!loaded.d||!loaded.c||!loaded.x){a.innerHTML='<p class="mut">Lädt…</p>';return}
   ({day:renderDay,week:renderWeek,comp:renderComps,ex:renderEx,stats:renderStats,kids:renderKids})[tab](a);
